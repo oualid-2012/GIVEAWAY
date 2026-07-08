@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billet — Tirage au sort pour vos concours Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12161D;
+    --ink-2:#1A2028;
+    --ink-3:#232A34;
+    --paper:#F3EAD9;
+    --paper-2:#EADFC7;
+    --paper-line:rgba(18,22,29,0.16);
+    --text-ink:#20241F;
+    --stamp-red:#B8432F;
+    --stamp-red-dark:#93331F;
+    --gold:#DCA23C;
+    --sage:#5C8368;
+    --cream-line:rgba(243,234,217,0.16);
+    --shadow: 0 20px 50px rgba(0,0,0,0.35);
+    --radius: 18px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    margin:0;
+    text-transform:uppercase;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;background:var(--gold);
+    display:inline-block;
+  }
+  ::selection{background:var(--gold);color:var(--ink);}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-gold{background:var(--gold);color:var(--ink);}
+  .btn-gold:hover{box-shadow:0 8px 24px rgba(220,162,60,0.35);transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--paper);border-color:rgba(243,234,217,0.35);}
+  .btn-outline:hover{border-color:var(--paper);background:rgba(243,234,217,0.06);}
+  .btn-ink{background:var(--ink);color:var(--paper);}
+  .btn-ink:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,22,29,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--cream-line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    max-width:1160px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Anton',sans-serif;
+    font-size:22px;letter-spacing:0.02em;
+  }
+  .logo-mark{
+    width:30px;height:22px;
+    background:var(--gold);
+    border-radius:5px;
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-mark::before{
+    content:"";
+    position:absolute;left:50%;top:0;bottom:0;
+    width:0;border-left:2px dashed var(--ink);
+    transform:translateX(-50%);
+  }
+  .logo-mark::after{
+    content:"";
+    position:absolute;width:8px;height:8px;background:var(--ink);
+    border-radius:50%;left:50%;top:-4px;transform:translateX(-50%);
+    box-shadow:0 26px 0 var(--ink);
+  }
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{
+    font-size:14.5px;font-weight:500;color:rgba(243,234,217,0.75);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--paper);}
+  .nav-cta{display:flex;gap:12px;align-items:center;}
+  .nav-only-desktop{display:flex;}
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .nav-cta .btn-outline{display:none;}
+  }
+
+  /* HERO */
+  .hero{
+    padding:96px 0 60px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(40px,5.2vw,68px);
+    line-height:0.98;
+    margin-top:18px;
+    color:var(--paper);
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .hero-sub{
+    margin-top:22px;
+    font-size:18px;
+    line-height:1.6;
+    color:rgba(243,234,217,0.72);
+    max-width:480px;
+  }
+  .hero-ctas{
+    display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;
+  }
+  .hero-meta{
+    display:flex;gap:28px;margin-top:40px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:rgba(243,234,217,0.55);
+  }
+  .hero-meta b{color:var(--paper);font-size:15px;display:block;}
+
+  /* TICKET (signature element) */
+  .ticket-stage{
+    display:flex;justify-content:center;
+    perspective:1200px;
+  }
+  .ticket{
+    background:var(--paper);
+    color:var(--text-ink);
+    width:100%;
+    max-width:420px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    position:relative;
+    padding:26px 26px 22px;
+    transform:rotate(-3deg);
+    transition:transform .4s ease;
+  }
+  .ticket:hover{transform:rotate(-1deg) translateY(-4px);}
+  .ticket::before, .ticket::after{
+    content:"";
+    position:absolute;
+    width:26px;height:26px;
+    background:var(--ink);
+    border-radius:50%;
+    top:50%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-13px;}
+  .ticket::after{right:-13px;}
+  .ticket-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+  }
+  .ticket-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+    color:rgba(32,36,31,0.55);
+  }
+  .ticket-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--stamp-red);font-weight:600;
+  }
+  .ticket-feed{
+    margin-top:16px;
+    display:flex;flex-direction:column;gap:8px;
+    height:150px;
+    overflow:hidden;
+    position:relative;
+  }
+  .ticket-feed::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:36px;
+    background:linear-gradient(transparent, var(--paper));
+  }
+  .feed-row{
+    display:flex;justify-content:space-between;gap:8px;
+    font-size:13px;
+    padding:7px 10px;
+    border-radius:8px;
+    background:rgba(32,36,31,0.04);
+    opacity:0;
+    animation:rowIn .5s ease forwards;
+  }
+  .feed-row span:first-child{font-weight:600;}
+  .feed-row .tag-dup{color:var(--stamp-red);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;}
+  .feed-row .tag-ok{color:var(--sage);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;}
+  @keyframes rowIn{
+    from{opacity:0;transform:translateY(6px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .ticket-tear{
+    margin:18px 0;
+    border-top:2px dashed rgba(32,36,31,0.25);
+    position:relative;
+  }
+  .ticket-bottom{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .ticket-winner-line{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:rgba(32,36,31,0.55);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+  }
+  .ticket-winner-name{
+    font-size:17px;font-weight:700;margin-top:3px;color:var(--text-ink);
+  }
+  .stamp{
+    font-family:'Anton',sans-serif;
+    font-size:26px;
+    color:var(--stamp-red);
+    border:3px solid var(--stamp-red);
+    padding:4px 12px;
+    border-radius:8px;
+    transform:rotate(-9deg) scale(0.5);
+    opacity:0;
+    text-transform:uppercase;
+    animation:stampHit 3.6s ease-in-out infinite;
+    mix-blend-mode:multiply;
+  }
+  @keyframes stampHit{
+    0%, 55%{opacity:0;transform:rotate(-9deg) scale(2.4);}
+    62%{opacity:1;transform:rotate(-9deg) scale(0.92);}
+    68%{transform:rotate(-9deg) scale(1.06);}
+    74%, 96%{opacity:1;transform:rotate(-9deg) scale(1);}
+    100%{opacity:0;transform:rotate(-9deg) scale(1);}
+  }
+
+  /* STATS STRIP */
+  .strip{
+    border-top:1px solid var(--cream-line);
+    border-bottom:1px solid var(--cream-line);
+    padding:22px 0;
+    overflow:hidden;
+  }
+  .strip-track{
+    display:flex;gap:56px;
+    white-space:nowrap;
+    animation:scroll 26s linear infinite;
+    width:max-content;
+  }
+  .strip-item{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    color:rgba(243,234,217,0.6);
+    display:flex;align-items:center;gap:10px;
+  }
+  .strip-item b{color:var(--gold);font-size:15px;}
+  .strip-item::before{content:"•";color:rgba(243,234,217,0.25);margin-right:46px;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* SECTION HEADERS */
+  section{padding:104px 0;}
+  .sec-head{max-width:620px;margin-bottom:56px;}
+  .sec-head h2{
+    font-size:clamp(30px,3.6vw,44px);
+    margin-top:14px;
+    color:var(--paper);
+    line-height:1.05;
+  }
+  .sec-head p{
+    margin-top:16px;font-size:16.5px;color:rgba(243,234,217,0.65);line-height:1.6;
+  }
+  .on-paper .eyebrow{color:var(--stamp-red);}
+  .on-paper .eyebrow::before{background:var(--stamp-red);}
+  .on-paper .sec-head h2{color:var(--text-ink);}
+  .on-paper .sec-head p{color:rgba(32,36,31,0.62);}
+
+  /* HOW IT WORKS */
+  .hiw{background:var(--ink-2);}
+  .stubs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  }
+  .stub{
+    background:var(--paper);
+    color:var(--text-ink);
+    border-radius:14px;
+    padding:30px 26px 26px;
+    position:relative;
+  }
+  .stub::after{
+    content:"";
+    position:absolute;top:0;bottom:0;left:38px;
+    border-left:2px dashed rgba(32,36,31,0.2);
+  }
+  .stub-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--stamp-red);font-weight:700;
+    letter-spacing:0.1em;
+  }
+  .stub h3{
+    font-size:22px;margin-top:14px;color:var(--text-ink);
+  }
+  .stub p{
+    margin-top:12px;font-size:14.5px;line-height:1.55;color:rgba(32,36,31,0.65);
+  }
+  @media (max-width:900px){.stubs{grid-template-columns:1fr;}}
+
+  /* FEATURES */
+  .features-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+    background:var(--cream-line);
+    border:1px solid var(--cream-line);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .feature{
+    background:var(--ink);
+    padding:32px 28px;
+  }
+  .feature-icon{
+    width:38px;height:38px;
+    border-radius:9px;
+    background:rgba(220,162,60,0.12);
+    color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;
+    margin-bottom:18px;
+  }
+  .feature h3{
+    font-family:'Inter',sans-serif;font-weight:700;font-size:17px;text-transform:none;
+    color:var(--paper);letter-spacing:0;
+  }
+  .feature p{
+    margin-top:10px;font-size:14px;line-height:1.55;color:rgba(243,234,217,0.6);
+  }
+  @media (max-width:900px){.features-grid{grid-template-columns:1fr;}}
+
+  /* DEMO */
+  .demo{background:var(--paper);color:var(--text-ink);}
+  .demo-panel{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 30px 70px rgba(32,36,31,0.12);
+    overflow:hidden;
+    border:1px solid rgba(32,36,31,0.08);
+  }
+  .demo-input{
+    padding:28px;
+    border-right:1px solid rgba(32,36,31,0.08);
+  }
+  .demo-label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;
+    text-transform:uppercase;color:rgba(32,36,31,0.5);margin-bottom:10px;display:block;
+  }
+  #comment-box{
+    width:100%;height:270px;
+    resize:vertical;
+    border:1px solid rgba(32,36,31,0.15);
+    border-radius:10px;
+    padding:14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;line-height:1.6;
+    color:var(--text-ink);
+    background:#FBF8F1;
+  }
+  .demo-rules{
+    display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;
+  }
+  .rule-field{
+    display:flex;flex-direction:column;gap:4px;font-size:12px;color:rgba(32,36,31,0.6);
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .rule-field input{
+    border:1px solid rgba(32,36,31,0.18);
+    border-radius:8px;padding:8px 10px;font-family:'IBM Plex Mono',monospace;font-size:13px;
+    width:110px;
+  }
+  #run-demo{margin-top:18px;width:100%;}
+  .demo-output{padding:28px;background:#FBF8F1;}
+  .stat-row{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;
+  }
+  .stat-box{
+    background:#fff;border:1px solid rgba(32,36,31,0.08);border-radius:10px;
+    padding:12px 10px;text-align:center;
+  }
+  .stat-box .num{
+    font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:var(--stamp-red);
+  }
+  .stat-box .lbl{
+    font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:rgba(32,36,31,0.5);margin-top:2px;
+  }
+  .entry-list{
+    max-height:150px;overflow-y:auto;
+    display:flex;flex-direction:column;gap:6px;
+    margin-bottom:18px;
+  }
+  .entry{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12.5px;padding:7px 10px;border-radius:8px;background:#fff;
+    border:1px solid rgba(32,36,31,0.06);
+  }
+  .entry.invalid{opacity:0.45;text-decoration:line-through;}
+  .entry .badge{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;padding:2px 7px;border-radius:20px;
+  }
+  .badge.valid{background:rgba(92,131,104,0.15);color:var(--sage);}
+  .badge.dup{background:rgba(184,67,47,0.12);color:var(--stamp-red);}
+  .winner-box{
+    background:var(--ink);color:var(--paper);
+    border-radius:12px;padding:20px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;
+  }
+  .winner-box .wl{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;
+    color:rgba(243,234,217,0.55);
+  }
+  .winner-box .wn{font-size:20px;font-weight:700;margin-top:4px;}
+  .mini-stamp{
+    font-family:'Anton',sans-serif;color:var(--gold);border:2px solid var(--gold);
+    padding:4px 10px;border-radius:6px;transform:rotate(-7deg);font-size:13px;letter-spacing:0.05em;
+  }
+  @media (max-width:820px){
+    .demo-panel{grid-template-columns:1fr;}
+    .demo-input{border-right:none;border-bottom:1px solid rgba(32,36,31,0.08);}
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* TESTIMONIAL */
+  .quote-band{
+    background:var(--ink-3);
+    border-radius:20px;
+    padding:52px 56px;
+    display:flex;gap:40px;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;
+  }
+  .quote-band blockquote{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(22px,2.6vw,32px);
+    line-height:1.2;
+    max-width:640px;
+    color:var(--paper);
+    text-transform:none;
+  }
+  .quote-band cite{
+    display:block;margin-top:18px;font-style:normal;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;color:rgba(243,234,217,0.55);
+  }
+  .quote-stat{
+    text-align:center;flex-shrink:0;
+  }
+  .quote-stat .n{font-family:'IBM Plex Mono',monospace;font-size:44px;color:var(--gold);font-weight:600;}
+  .quote-stat .l{font-size:12px;color:rgba(243,234,217,0.55);margin-top:4px;text-transform:uppercase;letter-spacing:0.08em;}
+
+  /* PRICING */
+  .pricing-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  }
+  .price-card{
+    background:var(--paper);color:var(--text-ink);
+    border-radius:16px;
+    padding:34px 28px;
+    position:relative;
+    display:flex;flex-direction:column;
+    border:2px solid transparent;
+  }
+  .price-card.featured{
+    border-color:var(--gold);
+    background:var(--paper-2);
+  }
+  .price-card::before{
+    content:"";position:absolute;left:0;right:0;top:150px;
+    border-top:2px dashed rgba(32,36,31,0.22);
+  }
+  .price-badge{
+    position:absolute;top:-13px;right:24px;
+    background:var(--gold);color:var(--ink);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;
+    padding:5px 12px;border-radius:20px;letter-spacing:0.05em;
+  }
+  .price-name{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(32,36,31,0.55);}
+  .price-amount{font-family:'Anton',sans-serif;font-size:44px;margin-top:10px;}
+  .price-amount span{font-family:'Inter',sans-serif;font-size:14px;font-weight:500;text-transform:none;color:rgba(32,36,31,0.5);}
+  .price-feats{list-style:none;padding:0;margin:26px 0 28px;display:flex;flex-direction:column;gap:11px;}
+  .price-feats li{
+    font-size:13.5px;color:rgba(32,36,31,0.72);display:flex;gap:9px;
+  }
+  .price-feats li::before{content:"✓";color:var(--sage);font-weight:700;}
+  .price-card .btn{margin-top:auto;}
+  @media (max-width:900px){.pricing-grid{grid-template-columns:1fr;}}
+
+  /* FINAL CTA */
+  .final-cta{
+    text-align:center;
+    background:var(--ink-2);
+    border-radius:24px;
+    padding:80px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .final-cta h2{
+    font-size:clamp(32px,5vw,58px);
+    color:var(--paper);
+  }
+  .final-cta p{
+    margin:20px auto 34px;
+    max-width:460px;
+    color:rgba(243,234,217,0.65);
+    font-size:16.5px;
+  }
+  .final-cta .btn{margin:0 auto;}
+
+  /* FOOTER */
+  footer{
+    border-top:1px solid var(--cream-line);
+    padding:44px 0;
+  }
+  .footer-row{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+  .footer-links{display:flex;gap:26px;font-size:13.5px;color:rgba(243,234,217,0.5);}
+  .footer-links a:hover{color:var(--paper);}
+  .footer-copy{font-family:'IBM Plex Mono',monospace;font-size:12px;color:rgba(243,234,217,0.35);}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding-top:56px;}
+    section{padding:72px 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .strip-track{animation:none;}
+    .stamp{animation:none;opacity:1;transform:rotate(-9deg) scale(1);}
+    .feed-row{animation:none;opacity:1;}
+    .ticket:hover{transform:rotate(-3deg);}
+  }
+  
+  /* POPUP */
+  .popup-overlay {
+    display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center;
+    backdrop-filter:blur(5px);
+  }
+  .popup-content {
+    background:var(--paper); padding:40px; border-radius:24px; text-align:center;
+    max-width:400px; box-shadow:var(--shadow); transform:scale(0.9);
+    animation:popIn 0.3s forwards;
+  }
+  @keyframes popIn { to { transform: scale(1); } }
+  
+  /* HISTORY */
+  .history-box {
+    margin-top:20px; background:#fff; border:1px solid rgba(32,36,31,0.08);
+    border-radius:12px; padding:20px;
+  }
+  .history-title {
+    margin-top:0; font-family:'IBM Plex Mono',monospace; font-size:12px;
+    color:rgba(32,36,31,0.5); text-transform:uppercase; margin-bottom:12px;
+  }
+  .history-list {
+    list-style:none; padding:0; margin:0; font-size:14px;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .history-item {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:8px 12px; background:rgba(32,36,31,0.04); border-radius:8px;
+  }
+  .history-item span:first-child { font-weight:600; color:var(--text-ink); }
+  .history-rank { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold); font-weight:600; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="logo-mark"></span>Billet</div>
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#how">Comment ça marche</a>
+      <a href="#demo">Démo</a>
+      <a href="#pricing">Tarifs</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#pricing" class="btn btn-outline">Se connecter</a>
+      <a href="#demo" class="btn btn-gold">Essayer gratuitement</a>
+    </div>
+  </nav>
+</header>
+
+<!-- WINNER POPUP -->
+<div id="winner-popup" class="popup-overlay">
+  <div class="popup-content">
+    <h2 style="font-size:32px; color:var(--text-ink); margin-bottom:10px;">FÉLICITATIONS !</h2>
+    <p style="font-size:18px; color:var(--text-ink); margin-bottom:24px;">Le gagnant est <br><strong id="popup-winner-name" style="color:var(--stamp-red); font-size:24px; display:inline-block; margin-top:8px;"></strong></p>
+    <button id="close-popup" class="btn btn-gold">Continuer</button>
+  </div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">FINI LE COMPTAGE À LA MAIN</span>
+        <h1>Collez les<br>commentaires.<br>Tirez le <em>gagnant</em>.</h1>
+        <p class="hero-sub">Billet retire les doublons, vérifie le nombre de mentions et de hashtags exigés, puis tire un ou plusieurs gagnants — directement à partir des commentaires copiés depuis Instagram.</p>
+        <div class="hero-ctas">
+          <a href="#demo" class="btn btn-gold">Essayer gratuitement</a>
+          <a href="#how" class="btn btn-outline">Comment ça marche</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>0 install</b>fonctionne dans le navigateur</div>
+          <div><b>&lt; 10 sec</b>pour un tirage complet</div>
+          <div><b>100%</b>vérifiable et exportable</div>
+        </div>
+      </div>
+      <div class="ticket-stage">
+        <div class="ticket">
+          <div class="ticket-top">
+            <div>
+              <div class="ticket-label">Concours Instagram</div>
+              <div class="ticket-label">@votremarque</div>
+            </div>
+            <div class="ticket-num">N° 004821</div>
+          </div>
+          <div class="ticket-feed">
+            <div class="feed-row" style="animation-delay:.1s"><span>@sofia.martin</span><span class="tag-ok">2 mentions · ok</span></div>
+            <div class="feed-row" style="animation-delay:.3s"><span>@yanis__</span><span class="tag-ok">3 mentions · ok</span></div>
+            <div class="feed-row" style="animation-delay:.5s"><span>@sofia.martin</span><span class="tag-dup">doublon</span></div>
+            <div class="feed-row" style="animation-delay:.7s"><span>@clara.durand</span><span class="tag-ok">2 mentions · ok</span></div>
+            <div class="feed-row" style="animation-delay:.9s"><span>@t.leroy</span><span class="tag-dup">1 mention · rejeté</span></div>
+            <div class="feed-row" style="animation-delay:1.1s"><span>@manon.d</span><span class="tag-ok">4 mentions · ok</span></div>
+          </div>
+          <div class="ticket-tear"></div>
+          <div class="ticket-bottom">
+            <div>
+              <div class="ticket-winner-line">Gagnant tiré au sort</div>
+              <div class="ticket-winner-name">@clara.durand</div>
+            </div>
+            <div class="stamp">Gagnant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="strip">
+    <div class="strip-track">
+      <div class="strip-item"><b>48 213</b>commentaires triés cette semaine</div>
+      <div class="strip-item"><b>6 190</b>doublons repérés</div>
+      <div class="strip-item"><b>812</b>tirages effectués</div>
+      <div class="strip-item"><b>2,3</b>mentions en moyenne par participant</div>
+      <div class="strip-item"><b>48 213</b>commentaires triés cette semaine</div>
+      <div class="strip-item"><b>6 190</b>doublons repérés</div>
+      <div class="strip-item"><b>812</b>tirages effectués</div>
+      <div class="strip-item"><b>2,3</b>mentions en moyenne par participant</div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="hiw" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">LE PROCESSUS</span>
+        <h2>Trois étapes, un gagnant.</h2>
+        <p>Pas de compte à créer pour tester, pas de tableur à bricoler. Copiez, réglez vos conditions, tirez.</p>
+      </div>
+      <div class="stubs">
+        <div class="stub">
+          <div class="stub-num">ÉTAPE 01</div>
+          <h3>Collez</h3>
+          <p>Copiez les commentaires depuis le post Instagram et collez-les tels quels dans Billet — pseudo, mentions et hashtags compris.</p>
+        </div>
+        <div class="stub">
+          <div class="stub-num">ÉTAPE 02</div>
+          <h3>Réglez les règles</h3>
+          <p>Nombre de mentions requises, hashtag obligatoire, un billet par participant. Vous définissez les conditions du concours.</p>
+        </div>
+        <div class="stub">
+          <div class="stub-num">ÉTAPE 03</div>
+          <h3>Tirez</h3>
+          <p>Un clic, un gagnant — ou plusieurs, avec des suppléants. Résultat horodaté et exportable pour la transparence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">CE QUE BILLET VÉRIFIE</span>
+        <h2>Chaque règle de votre concours, appliquée automatiquement.</h2>
+        <p>Fini de recompter à la main qui a bien mentionné trois amis ou utilisé le bon hashtag.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon">≠</div>
+          <h3>Filtre anti-doublons</h3>
+          <p>Un seul billet valide par participant, même s'il a commenté dix fois pour multiplier ses chances.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">@</div>
+          <h3>Comptage des mentions</h3>
+          <p>Vérifie que chaque commentaire mentionne bien le nombre d'amis exigé par le règlement.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">#</div>
+          <h3>Comptage des hashtags</h3>
+          <p>Confirme la présence du hashtag du concours avant de valider une participation.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">1–N</div>
+          <h3>Tirage multiple</h3>
+          <p>Choisissez 1, 3 ou 10 gagnants d'un coup, avec des suppléants classés en cas de désistement.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">↓</div>
+          <h3>Export & preuve</h3>
+          <p>Liste des participants valides exportée en CSV, avec horodatage pour prouver l'équité du tirage.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚙</div>
+          <h3>Règles sur-mesure</h3>
+          <p>Excluez les comptes privés, les mots interdits, ou fixez un âge minimum de compte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo on-paper" id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">ESSAYEZ AVEC VOS PROPRES COMMENTAIRES</span>
+        <h2>Collez. Réglez. Regardez le tri se faire.</h2>
+        <p>Ceci est une vraie démo — modifiez le texte ci-dessous ou collez vos propres commentaires Instagram.</p>
+      </div>
+      <div class="demo-panel">
+        <div class="demo-input">
+          <label class="demo-label" for="comment-box">Commentaires collés</label>
+          <textarea id="comment-box">@sofia.martin: Trop hâte 🤍 @clara.durand @noah_lp #ConcoursBillet
+@yanis__: Compté ! @lea.b @manon.d #ConcoursBillet
+@sofia.martin: Encore une fois haha
+@clara.durand: Je tente 🙋‍♀️ @sofia.martin @manon.d #ConcoursBillet
+@t.leroy: #ConcoursBillet @yanis__
+@manon.d: Envie de gagner 😍 @clara.durand @lea.b #ConcoursBillet
+@yanis__: bis, on sait jamais
+@noah_lp: Participé ! @sofia.martin @t.leroy #ConcoursBillet
+@lea.b: Croisons les doigts 🤞 @yanis__ #ConcoursBillet
+@sofia.martin: dernier essai 🙏</textarea>
+          <div class="demo-rules">
+            <div class="rule-field">
+              MENTIONS MIN.
+              <input type="number" id="min-mentions" value="2" min="0">
+            </div>
+            <div class="rule-field">
+              HASHTAG REQUIS
+              <input type="text" id="req-hashtag" value="#ConcoursBillet">
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:18px;">
+            <button id="run-demo" class="btn btn-ink" style="flex:1;">Tirer un gagnant</button>
+            <button id="reset-demo" class="btn btn-outline" style="color:var(--ink); border-color:rgba(32,36,31,0.2);">Réinitialiser</button>
+          </div>
+        </div>
+        <div class="demo-output">
+          <div class="stat-row">
+            <div class="stat-box"><div class="num" id="stat-total">0</div><div class="lbl">Commentaires</div></div>
+            <div class="stat-box"><div class="num" id="stat-dup">0</div><div class="lbl">Doublons retirés</div></div>
+            <div class="stat-box"><div class="num" id="stat-valid">0</div><div class="lbl">Billets valides</div></div>
+            <div class="stat-box"><div class="num" id="stat-avg">0</div><div class="lbl">Mentions moy.</div></div>
+          </div>
+          <div class="entry-list" id="entry-list"></div>
+          <div class="winner-box">
+            <div>
+              <div class="wl">Dernier Gagnant</div>
+              <div class="wn" id="winner-name">—</div>
+            </div>
+            <div class="mini-stamp" id="winner-stamp" style="opacity:0;">Gagnant</div>
+          </div>
+          <div class="history-box">
+            <h4 class="history-title">Historique des gagnants</h4>
+            <ul class="history-list" id="winner-history">
+              <li style="color:rgba(32,36,31,0.5); font-size:13px; text-align:center; padding:10px;">Aucun tirage effectué</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section>
+    <div class="wrap">
+      <div class="quote-band">
+        <blockquote>
+          « On gérait nos concours dans Excel avec des formules cassées à chaque fois. Billet nous fait gagner une soirée entière à chaque tirage. »
+          <cite>— Léa Fontaine, responsable réseaux sociaux, Atelier Nour</cite>
+        </blockquote>
+        <div class="quote-stat">
+          <div class="n">3×</div>
+          <div class="l">plus rapide<br>qu'un tableur</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">TARIFS</span>
+        <h2>Un tarif pour chaque taille de concours.</h2>
+        <p>Commencez gratuitement. Passez à l'échelle quand vos concours grossissent.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-name">Gratuit</div>
+          <div class="price-amount">0€ <span>/ mois</span></div>
+          <ul class="price-feats">
+            <li>1 tirage par mois</li>
+            <li>Jusqu'à 200 commentaires</li>
+            <li>Filtre anti-doublons</li>
+            <li>Comptage mentions & hashtags</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="color:var(--text-ink);border-color:rgba(32,36,31,0.25);">Commencer</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-badge">Populaire</div>
+          <div class="price-name">Créateur</div>
+          <div class="price-amount">12€ <span>/ mois</span></div>
+          <ul class="price-feats">
+            <li>Tirages illimités</li>
+            <li>Jusqu'à 5 000 commentaires</li>
+            <li>Tirage multi-gagnants</li>
+            <li>Export CSV horodaté</li>
+            <li>Règles sur-mesure</li>
+          </ul>
+          <a href="#" class="btn btn-gold">Essayer gratuitement</a>
+        </div>
+        <div class="price-card">
+          <div class="price-name">Studio</div>
+          <div class="price-amount">39€ <span>/ mois</span></div>
+          <ul class="price-feats">
+            <li>Multi-comptes & multi-marques</li>
+            <li>Commentaires illimités</li>
+            <li>Accès API</li>
+            <li>Support prioritaire</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="color:var(--text-ink);border-color:rgba(32,36,31,0.25);">Contacter l'équipe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="wrap">
+      <div class="final-cta">
+        <span class="eyebrow" style="justify-content:center;">PRÊT POUR VOTRE PROCHAIN TIRAGE ?</span>
+        <h2 style="margin-top:16px;">Votre gagnant est à<br>un copier-coller près.</h2>
+        <p>Aucune carte bancaire requise pour commencer. Collez vos commentaires et voyez le résultat en moins de dix secondes.</p>
+        <a href="#demo" class="btn btn-gold">Essayer gratuitement</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="logo"><span class="logo-mark"></span>Billet</div>
+    <div class="footer-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#demo">Démo</a>
+      <a href="#">Confidentialité</a>
+    </div>
+    <div class="footer-copy">© 2026 Billet. Tirages équitables, garantis sans Excel.</div>
+  </div>
+</footer>
+
+<script>
+  function parseComments(raw, minMentions, requiredHashtag){
+    const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+    const seen = new Set();
+    const entries = [];
+    let totalMentions = 0;
+    
+    let currentUsername = null;
+
+    for (let i = 0; i < lines.length; i++) {
+      let line = lines[i];
+      
+      const colonIdx = line.indexOf(':');
+      if (colonIdx > -1 && line.startsWith('@')) {
+        currentUsername = line.slice(0, colonIdx).trim().replace(/^@/, '').toLowerCase();
+        line = line.slice(colonIdx + 1);
+      } else if (!line.startsWith('@') && line.indexOf(' ') === -1 && !line.match(/^\d+[a-z]$/i) && line.toLowerCase() !== 'reply' && line.toLowerCase() !== 'répondre') {
+        currentUsername = line.toLowerCase();
+        continue; 
+      } else if (line.match(/^\d+[a-z]$/i) || line.toLowerCase() === 'reply' || line.toLowerCase() === 'répondre') {
+        continue; 
+      }
+
+      if (!currentUsername) {
+        if (line.startsWith('@')) {
+          const spaceIdx = line.indexOf(' ');
+          if (spaceIdx > -1) {
+             currentUsername = line.slice(0, spaceIdx).replace(/^@/, '').toLowerCase();
+             line = line.slice(spaceIdx + 1);
+          } else {
+             currentUsername = line.replace(/^@/, '').toLowerCase();
+             line = '';
+          }
+        } else {
+          currentUsername = "inconnu";
+        }
+      }
+
+      const mentions = (line.match(/@[\w._]+/g) || []).length;
+      const hashtags = (line.match(/#[\w_]+/gi) || []).map(h => h.toLowerCase());
+      const hasHashtag = requiredHashtag ? hashtags.includes(requiredHashtag.toLowerCase()) : true;
+
+      const isDup = seen.has(currentUsername);
+      if(!isDup) seen.add(currentUsername);
+
+      const valid = !isDup && mentions >= minMentions && hasHashtag;
+      if(!isDup) totalMentions += mentions;
+
+      entries.push({ username: currentUsername, mentions, hasHashtag, isDup, valid });
+      
+      currentUsername = null;
+    }
+
+    return { entries, totalLines: entries.length, totalMentions };
+  }
+
+  let currentWinners = [];
+
+  function updateStatsAndList() {
+    const raw = document.getElementById('comment-box').value;
+    const minMentions = parseInt(document.getElementById('min-mentions').value || '0', 10);
+    const requiredHashtag = document.getElementById('req-hashtag').value.trim();
+
+    const { entries, totalLines, totalMentions } = parseComments(raw, minMentions, requiredHashtag);
+    const uniqueCount = entries.filter(e => !e.isDup).length;
+    const dupCount = totalLines - uniqueCount;
+    const validEntries = entries.filter(e => e.valid && !currentWinners.includes(e.username));
+    const avgMentions = uniqueCount ? (totalMentions / uniqueCount).toFixed(1) : '0.0';
+
+    document.getElementById('stat-total').textContent = totalLines;
+    document.getElementById('stat-dup').textContent = dupCount;
+    document.getElementById('stat-valid').textContent = validEntries.length;
+    document.getElementById('stat-avg').textContent = avgMentions;
+
+    const list = document.getElementById('entry-list');
+    list.innerHTML = '';
+    const seenRendered = new Set();
+    entries.forEach(e => {
+      if(seenRendered.has(e.username)) return;
+      seenRendered.add(e.username);
+      const div = document.createElement('div');
+      
+      let badgeHtml = '';
+      if(currentWinners.includes(e.username)) {
+        div.className = 'entry';
+        badgeHtml = '<span class="badge valid" style="background:var(--gold); color:var(--ink);">gagnant</span>';
+      } else if(e.isDup) {
+        div.className = 'entry invalid';
+        badgeHtml = '<span class="badge dup">doublon</span>';
+      } else if(e.valid) {
+        div.className = 'entry';
+        badgeHtml = '<span class="badge valid">valide</span>';
+      } else {
+        div.className = 'entry invalid';
+        badgeHtml = '<span class="badge dup">rejeté</span>';
+      }
+      
+      div.innerHTML = '<span>@' + e.username + '</span>' + badgeHtml;
+      list.appendChild(div);
+    });
+    
+    return validEntries;
+  }
+
+  function renderHistory() {
+    const historyList = document.getElementById('winner-history');
+    if(currentWinners.length === 0) {
+      historyList.innerHTML = '<li style="color:rgba(32,36,31,0.5); font-size:13px; text-align:center; padding:10px;">Aucun tirage effectué</li>';
+      document.getElementById('winner-name').textContent = '—';
+      document.getElementById('winner-stamp').style.opacity = '0';
+      return;
+    }
+    
+    historyList.innerHTML = '';
+    currentWinners.forEach((w, idx) => {
+      const li = document.createElement('li');
+      li.className = 'history-item';
+      li.innerHTML = `<span>@${w}</span><span class="history-rank">${idx + 1}${idx === 0 ? 'er' : 'ème'} gagnant</span>`;
+      historyList.appendChild(li);
+    });
+    
+    document.getElementById('winner-name').textContent = '@' + currentWinners[currentWinners.length - 1];
+    document.getElementById('winner-stamp').style.opacity = '1';
+  }
+
+  function runDraw(){
+    const validEntries = updateStatsAndList();
+    
+    if(validEntries.length > 0){
+      const shuffled = [...validEntries].sort(() => Math.random() - 0.5);
+      const winner = shuffled[0].username;
+      
+      currentWinners.push(winner);
+      renderHistory();
+      updateStatsAndList();
+      
+      // Show popup
+      document.getElementById('popup-winner-name').textContent = '@' + winner;
+      document.getElementById('winner-popup').style.display = 'flex';
+    } else {
+      alert("Il n'y a plus de participants valides pour le tirage !");
+    }
+  }
+
+  document.getElementById('run-demo').addEventListener('click', runDraw);
+  
+  document.getElementById('reset-demo').addEventListener('click', () => {
+    currentWinners = [];
+    renderHistory();
+    updateStatsAndList();
+  });
+  
+  document.getElementById('close-popup').addEventListener('click', () => {
+    document.getElementById('winner-popup').style.display = 'none';
+  });
+
+  document.getElementById('comment-box').addEventListener('input', updateStatsAndList);
+  document.getElementById('min-mentions').addEventListener('input', updateStatsAndList);
+  document.getElementById('req-hashtag').addEventListener('input', updateStatsAndList);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    updateStatsAndList();
+    renderHistory();
+  });
+</script>
+
+</body>
+</html>
